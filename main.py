@@ -1,8 +1,19 @@
-import os
+"""Honest restart-required popup, one line only."""
 
-LINE = 'Good news: we fixed the bug. Bad news: the fix is asleep until you restart, and it dreams in update notes.'
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
-print(LINE)
+POPUP = (
+    "Good news: we fixed the bug. Bad news: the fix is asleep "
+    "until you restart, and it dreams in update notes."
+)
+
+
+def emit() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(POPUP + "\n", encoding="utf-8")
+    print(POPUP)
+
+
+if __name__ == "__main__":
+    emit()
